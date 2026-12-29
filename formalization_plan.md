@@ -1,6 +1,6 @@
 # Formal statements and module map
 
-The mathematical specification is [proof.md](proof.md). Setup and verification
+The original mathematical specification is [proof.md](proof.md). The contact proof is mapped below. Setup and verification
 commands are in [lean_guide.md](lean_guide.md). The root `Khachiyan.lean` imports
 the complete theorem chain and the independent resolvent proof.
 
@@ -46,6 +46,27 @@ the complete theorem chain and the independent resolvent proof.
 `Main` imports the geometric bound, sharpness, and named additional conclusions.
 `Smoke` and `MathlibProbe` supply elementary checks and concrete interfaces;
 they remain part of the root and full audit.
+
+## Appendix E
+
+The proof in [AppendixE.lean](Khachiyan/AppendixE.lean) works in every positive dimension with the same $w$, body and closed halfspace as T01. The old API uses an inward normal $p$. In John coordinates the outward normal is $v=-Sp/\|Sp\|$, where $S$ is the original positive definite shape.
+
+| Step | Lean source and declaration |
+| --- | --- |
+| (E.2) Contact necessity | [JohnPerturbation](Khachiyan/JohnPerturbation.lean) and [JohnNecessity](Khachiyan/JohnNecessity.lean), `Contact.exists_supporting_frame` |
+| (E.3) Third-moment defect | [ContactBound](Khachiyan/ContactBound.lean), `JohnFrame.height_defect`, `third_lower` |
+| (E.4) Trace and determinant | [ContactFrame](Khachiyan/ContactFrame.lean) and [ContactWeights](Khachiyan/ContactWeights.lean), `balance`, `trace_bound`, `det_certificate` |
+| (E.5) Jensen and the rank-one update | [ContactMatrix](Khachiyan/ContactMatrix.lean), `gram_logdet`, `inverse_axis_cauchy`, [Resolvent](Khachiyan/Resolvent.lean), `log_det_add_smul_outer`, and `logdet_reduction` |
+| (E.6) Logarithmic improvement | [ContactScalar](Khachiyan/ContactScalar.lean), `height_log_lower`, `gain_log_lower`, and [ContactBound](Khachiyan/ContactBound.lean), `logdet_half` |
+| (E.1) Candidate and optimal volume ratios | [AppendixE](Khachiyan/AppendixE.lean), `Contact.candidate_ratio_le`, `appendixE_ratio`, `appendixE_volume` |
+| Uniform and strict consequences | `t01_contact` and `t03_contact`, with identical statements to T01 and T03 |
+| Choice of weight and uniform sharpness | [ContactCone](Khachiyan/ContactCone.lean), `contactMatrix_det`, `tendsto_contactMatrix_det`, `limiting_det_lt`, `tendsto_volumeRatio_contact`, and the existing `sharp_constant` |
+
+The moment hull is compact by a finite Carathéodory representation. Separation from the normalized target would give a uniformly feasible perturbation of the unit ball with positive trace, contradicting maximality. This proves necessity without a contact hypothesis. For the trace bound Lean tests the feasible point $a+Au$ at each unit normal $u$.
+
+For the scalar loss, Lean differentiates the explicit primitive of the integrand error on $[0,1/2]$. The gain uses $1-x^{-1}\le\log x$ at $x=3(3-T)/(4(2-T))$. These estimates leave $(1+T)(1/12-1/18)\ge 1/(36n)$. The logarithm is used only after proving positivity. The dimensional correction gives strictness for $n=1$ as well. The exact ratio in that dimension remains the separate one-dimensional theorem.
+
+The [audit](audit/AppendixE.lean) checks proof dependencies, since the shared normalization and center definitions load parts of both routes. The implementation reuses the elementary log-determinant update from the resolvent file. Both fractional-power trace estimates are excluded. Source attribution for the adapted contact lemmas is recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Independent rank-one proofs
 

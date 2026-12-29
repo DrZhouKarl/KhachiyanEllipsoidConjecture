@@ -17,6 +17,7 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_ENTRY = re.compile(
     r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$", re.M
 )
+APPENDIX = Path("audit/AppendixE.lean")
 INDEPENDENCE = Path("audit/Independence.lean")
 STATEMENTS = Path("audit/StatementComparison.lean")
 
@@ -81,7 +82,7 @@ def main():
                 f"Dirty dependency: {package['name']}")
         revisions[package["name"]] = head
     inputs = [ROOT / "Khachiyan.lean", *sorted((ROOT / "Khachiyan").glob("*.lean")),
-              ROOT / INDEPENDENCE, ROOT / STATEMENTS, ROOT / "lakefile.lean",
+              ROOT / INDEPENDENCE, ROOT / STATEMENTS, ROOT / APPENDIX, ROOT / "lakefile.lean",
               ROOT / "lake-manifest.json", ROOT / "lean-toolchain", Path(__file__).resolve()]
     source_before = {str(p.relative_to(ROOT)): digest(p) for p in inputs}
     output.mkdir(parents=True)
@@ -145,6 +146,12 @@ def main():
         statements = run("statements", ["lake", "--no-cache", "env", "lean", str(STATEMENTS)])
         require("PASS: primary M04 and independent M04R have identical hypotheses and conclusions after aligning implicit binders."
                 in statements, "Missing final statement comparison")
+        appendix = run("appendix-e", ["lake", "--no-cache", "env", "lean", str(APPENDIX)])
+        record["appendix_entries"] = check_axioms((ROOT / APPENDIX).read_text(), appendix)
+        require("PASS: the contact proofs match T01 and T03." in appendix,
+                "The contact statements were not verified against T01 and T03")
+        require("PASS: E.1 uses the contact argument and excludes the spectral upper bound." in appendix,
+                "The contact proof dependency check did not complete")
         require(digest(manifest_path) == record["manifest_sha256"], "Manifest changed during verification")
         if versioned:
             require(not git("status", "--porcelain", "--untracked-files=all"), "Checkout changed during verification")
@@ -158,8 +165,8 @@ def main():
         record["source_sha256"] = {str(p.relative_to(ROOT)): digest(p)
                                     for p in [ROOT / "Khachiyan.lean", *sorted((ROOT / "Khachiyan").glob("*.lean"))]}
         record["success"] = True
-        print(f"PASS: fresh build; {record['audit_entries']} full and "
-              f"{record['independent_entries']} independent audit entries", flush=True)
+        print(f"PASS: {record['audit_entries']} full, {record['independent_entries']} resolvent, "
+              f"{record['appendix_entries']} Appendix E audit entries", flush=True)
     except Exception as error:
         record["error"] = str(error)
         raise

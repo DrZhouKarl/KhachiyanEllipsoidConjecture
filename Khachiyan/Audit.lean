@@ -670,3 +670,128 @@ by parts, endpoint limits, and the general inequality, is also audited below.
 #print axioms Khachiyan.Resolvent.trace_rpow_rank_one_eq_integral_log
 #print axioms Khachiyan.Resolvent.resolvent_quadratic_lower_bound
 #print axioms Khachiyan.Resolvent.trace_increment_lower_bound
+
+-- Supporting contacts and the second proof (Appendix E).
+#print axioms Khachiyan.trace_action_outer
+
+-- ContactFrame
+#print axioms Khachiyan.Contact.JohnFrame
+#print axioms Khachiyan.Contact.JohnFrame.Supports
+#print axioms Khachiyan.Contact.JohnFrame.weight_sum
+#print axioms Khachiyan.Contact.JohnFrame.scalar_first_moment
+#print axioms Khachiyan.Contact.JohnFrame.reconstruction
+#print axioms Khachiyan.Contact.JohnFrame.scalar_second_moment
+#print axioms Khachiyan.Contact.JohnFrame.heights_bounds
+#print axioms Khachiyan.Contact.det_mul_le_one_of_trace
+
+-- JohnPerturbation
+#print axioms Khachiyan.Contact.polar
+#print axioms Khachiyan.Contact.contacts
+#print axioms Khachiyan.Contact.zero_mem_polar
+#print axioms Khachiyan.Contact.polar_isClosed
+#print axioms Khachiyan.Contact.polar_subset_unitBall
+#print axioms Khachiyan.Contact.polar_isCompact
+#print axioms Khachiyan.Contact.contacts_isCompact
+#print axioms Khachiyan.Contact.mem_of_polar_constraints
+#print axioms Khachiyan.Contact.uniform_quadratic_barrier
+#print axioms Khachiyan.Contact.operatorNorm
+#print axioms Khachiyan.Contact.identity_smul_posDef
+#print axioms Khachiyan.Contact.determinant_increases_near_identity
+#print axioms Khachiyan.Contact.perturbSlack
+#print axioms Khachiyan.Contact.perturbSlope
+#print axioms Khachiyan.Contact.perturbRemainder
+#print axioms Khachiyan.Contact.perturbation_action
+#print axioms Khachiyan.Contact.perturbation_action_norm_sq
+#print axioms Khachiyan.Contact.exists_uniform_feasible_perturbation
+#print axioms Khachiyan.Contact.no_strict_contact_improver
+
+-- JohnNecessity
+#print axioms Khachiyan.Contact.combinationDomain
+#print axioms Khachiyan.Contact.combinationMap
+#print axioms Khachiyan.Contact.combinationMap_continuous
+#print axioms Khachiyan.Contact.combinationDomain_isCompact
+#print axioms Khachiyan.Contact.combination_mem_convexHull
+#print axioms Khachiyan.Contact.convexHull_mem_bounded_combination
+#print axioms Khachiyan.Contact.compact_convexHull
+#print axioms Khachiyan.Contact.MomentSpace
+#print axioms Khachiyan.Contact.contactAtom
+#print axioms Khachiyan.Contact.targetMoment
+#print axioms Khachiyan.Contact.vectorCoefficient
+#print axioms Khachiyan.Contact.matrixCoefficient
+#print axioms Khachiyan.Contact.symmetricCoefficient
+#print axioms Khachiyan.Contact.separatingShape
+#print axioms Khachiyan.Contact.contactAtom_inl
+#print axioms Khachiyan.Contact.contactAtom_inr
+#print axioms Khachiyan.Contact.targetMoment_inl
+#print axioms Khachiyan.Contact.targetMoment_inr
+#print axioms Khachiyan.Contact.moment_inner
+#print axioms Khachiyan.Contact.contactAtom_continuous
+#print axioms Khachiyan.Contact.contactAtoms_isCompact
+#print axioms Khachiyan.Contact.atom_pairing
+#print axioms Khachiyan.Contact.target_pairing
+#print axioms Khachiyan.Contact.symmetricCoefficient_quadratic
+#print axioms Khachiyan.Contact.separatingShape_symmetric
+#print axioms Khachiyan.Contact.separatingShape_contact_pairing
+#print axioms Khachiyan.Contact.separatingShape_trace
+#print axioms Khachiyan.Contact.separatingShape_trace_positive
+#print axioms Khachiyan.Contact.target_in_contact_hull
+#print axioms Khachiyan.Contact.exists_supporting_frame
+
+-- ContactScalar
+#print axioms Khachiyan.Contact.height_log_lower
+#print axioms Khachiyan.Contact.gain_log_lower
+
+-- ContactMatrix
+#print axioms Khachiyan.Contact.axisMoment
+#print axioms Khachiyan.Contact.inverseAxisMoment
+#print axioms Khachiyan.Contact.inverse_axis_cauchy
+#print axioms Khachiyan.Contact.JohnFrame.gram
+#print axioms Khachiyan.Contact.JohnFrame.gram_lower
+#print axioms Khachiyan.Contact.JohnFrame.gram_axis
+#print axioms Khachiyan.Contact.JohnFrame.gram_logdet
+
+-- ContactWeights
+#print axioms Khachiyan.Contact.JohnFrame.height
+#print axioms Khachiyan.Contact.JohnFrame.factor
+#print axioms Khachiyan.Contact.JohnFrame.Q
+#print axioms Khachiyan.Contact.JohnFrame.M
+#print axioms Khachiyan.Contact.JohnFrame.factor_lower
+#print axioms Khachiyan.Contact.JohnFrame.Q_posDef
+#print axioms Khachiyan.Contact.JohnFrame.M_posDef
+#print axioms Khachiyan.Contact.JohnFrame.mass
+#print axioms Khachiyan.Contact.JohnFrame.balance
+#print axioms Khachiyan.Contact.JohnFrame.trace_bound
+#print axioms Khachiyan.Contact.JohnFrame.det_certificate
+
+-- ContactBound
+#print axioms Khachiyan.Contact.JohnFrame.third
+#print axioms Khachiyan.Contact.JohnFrame.second
+#print axioms Khachiyan.Contact.JohnFrame.third_le
+#print axioms Khachiyan.Contact.JohnFrame.height_defect
+#print axioms Khachiyan.Contact.JohnFrame.third_lower
+#print axioms Khachiyan.Contact.JohnFrame.Q_half_axis
+#print axioms Khachiyan.Contact.JohnFrame.logdet_reduction
+#print axioms Khachiyan.Contact.JohnFrame.weighted_log_lower
+#print axioms Khachiyan.Contact.JohnFrame.logdet_half
+
+-- AppendixE
+#print axioms Khachiyan.Contact.rate
+#print axioms Khachiyan.Contact.rate_pos
+#print axioms Khachiyan.Contact.rate_lt
+#print axioms Khachiyan.Contact.JohnFrame.det_le_rate
+#print axioms Khachiyan.Contact.normalized_det_le_rate
+#print axioms Khachiyan.Contact.candidate_ratio_le
+#print axioms Khachiyan.appendixE_ratio
+#print axioms Khachiyan.appendixE_volume
+#print axioms Khachiyan.t01_contact
+#print axioms Khachiyan.t03_contact
+
+-- ContactCone
+#print axioms Khachiyan.Cone.outward
+#print axioms Khachiyan.Cone.contact_height
+#print axioms Khachiyan.Cone.contactMatrix
+#print axioms Khachiyan.Cone.contactMatrix_eq
+#print axioms Khachiyan.Cone.contactMatrix_det
+#print axioms Khachiyan.Cone.tendsto_contactMatrix_det
+#print axioms Khachiyan.Cone.limiting_det_lt
+#print axioms Khachiyan.Cone.tendsto_volumeRatio_contact

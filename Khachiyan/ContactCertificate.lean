@@ -34,7 +34,8 @@ theorem det_le_one_of_trace_le {A : MatR n} (hA : A.PosDef)
     _ ≤ Real.exp 0 := Real.exp_le_exp.mpr hl
     _ = 1 := Real.exp_zero
 
-private theorem trace_action_outer (A : MatR n) (u : V n) :
+/-- An outer product tests a single quadratic form. -/
+theorem trace_action_outer (A : MatR n) (u : V n) :
     (A * outer u).trace = ⟪u, Matrix.toEuclideanCLM (𝕜 := ℝ) A u⟫ := by
   rw [outer_eq_vecMulVec, Matrix.mul_vecMulVec, Matrix.trace_vecMulVec, inner_matrix_action]
   exact dotProduct_comm _ _

@@ -17,6 +17,8 @@ import Khachiyan.JohnUniqueness
 import Khachiyan.Normalization
 import Khachiyan.GeometricBound
 import Khachiyan.Main
+import Khachiyan.AppendixE
+import Khachiyan.ContactCone
 import Khachiyan.DiminishingIncrements
 import Khachiyan.Nonattainment
 import Khachiyan.OneDimensional
@@ -51,4 +53,7 @@ forms. T03 supplies the strict geometric volume bound in every finite positive
 dimension and the exact one-dimensional optimal ratio of one half.
 T04 proves the near-equality semiaxis constraints, and T05 the multiplicative
 volume and logarithmic progress bounds for exact central-cut sequences.
+Appendix E supplies a second proof via contact reweighting and the stronger
+ratio in every positive dimension. ContactCone also verifies the choice
+of weight and the limit of the cone ratios along this route.
 -/
